@@ -1,186 +1,98 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelForge — Premium Digital Services</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-  :root{--bg:#0a0a0f;--card:#14141f;--accent:#7c5cff;--accent2:#00d4ff;--txt:#e8e8f0;--muted:#9494a8}
-  body{background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
-  .container{max-width:1200px;margin:0 auto;padding:0 24px}
-  
-  /* NAV */
-  nav{position:sticky;top:0;backdrop-filter:blur(20px);background:rgba(10,10,15,.8);border-bottom:1px solid #ffffff10;z-index:100}
-  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-  .logo{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .nav-links{display:flex;gap:32px;list-style:none}
-  .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;transition:.3s}
-  .nav-links a:hover{color:var(--txt)}
-  .btn{padding:12px 28px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block;transition:.3s;border:none;cursor:pointer}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(124,92,255,.5)}
-  .btn-ghost{border:1px solid #ffffff20;color:var(--txt)}
-  .btn-ghost:hover{background:#ffffff10}
-  
-  /* HERO */
-  .hero{padding:120px 0 80px;text-align:center;position:relative}
-  .hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(124,92,255,.3),transparent 70%);filter:blur(80px);z-index:-1}
-  .badge{display:inline-block;padding:8px 18px;background:#ffffff0a;border:1px solid #ffffff15;border-radius:100px;font-size:.85rem;color:var(--accent2);margin-bottom:24px}
-  .hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1.15;margin-bottom:24px}
-  .hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 40px}
-  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  .stats{display:flex;justify-content:center;gap:60px;margin-top:80px;flex-wrap:wrap}
-  .stat h3{font-size:2.2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .stat p{color:var(--muted);font-size:.9rem}
-  
-  /* SERVICES */
-  section{padding:80px 0}
-  .sec-title{text-align:center;margin-bottom:60px}
-  .sec-title h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;margin-bottom:12px}
-  .sec-title p{color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-  .card{background:var(--card);border:1px solid #ffffff0d;border-radius:16px;padding:32px;transition:.35s;position:relative;overflow:hidden}
-  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.35s}
-  .card:hover{transform:translateY(-6px);border-color:#ffffff1a;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  .card:hover::before{opacity:1}
-  .icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(0,212,255,.2));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:20px}
-  .card h3{font-size:1.3rem;margin-bottom:12px}
-  .card p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
-  .price{font-size:1.6rem;font-weight:700;color:var(--accent2);margin-bottom:20px}
-  .price small{font-size:.85rem;color:var(--muted);font-weight:400}
-  .feature-list{list-style:none;margin-bottom:24px}
-  .feature-list li{color:var(--muted);font-size:.9rem;padding:6px 0;display:flex;align-items:center;gap:10px}
-  .feature-list li::before{content:'✓';color:var(--accent2);font-weight:700}
-  .card .btn{width:100%;text-align:center}
-  
-  /* CTA */
-  .cta{background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(0,212,255,.1));border:1px solid #ffffff10;border-radius:24px;padding:60px 40px;text-align:center;margin:40px 0}
-  .cta h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:16px}
-  .cta p{color:var(--muted);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
-  
-  /* FOOTER */
-  footer{border-top:1px solid #ffffff10;padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem}
-  
-  @media(max-width:768px){
-    .nav-links{display:none}
-    .stats{gap:30px}
-    .stat h3{font-size:1.6rem}
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stitch & Soul — Handmade Embroidery Studio</title>
+    <meta name="description" content="Hand-embroidered art pieces, made with patience and love. Shop unique, one-of-a-kind designs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav>
-  <div class="container nav-inner">
-    <div class="logo">PixelForge</div>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="#contact" class="btn btn-primary">Get Started</a>
-  </div>
-</nav>
+    <!-- নেভিগেশন -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">Stitch<span>&</span>Soul</a>
+            <nav class="main-nav">
+                <a href="shop.html">Shop</a>
+                <a href="index.html#about">Our Story</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+                🧵 <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
 
-<header class="hero">
-  <div class="container">
-    <div class="badge">✦ Trusted by 500+ businesses worldwide</div>
-    <h1>Premium <span>Digital Services</span><br>That Grow Your Brand</h1>
-    <p>Logo design, web development, SEO, and content marketing — delivered by experts, priced for everyone.</p>
-    <div class="hero-btns">
-      <a href="#pricing" class="btn btn-primary">View Pricing</a>
-      <a href="#portfolio" class="btn btn-ghost">See Portfolio</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><h3>1,200+</h3><p>Projects Delivered</p></div>
-      <div class="stat"><h3>4.9/5</h3><p>Client Rating</p></div>
-      <div class="stat"><h3>24h</h3><p>Avg. Response</p></div>
-      <div class="stat"><h3>100%</h3><p>Satisfaction</p></div>
-    </div>
-  </div>
-</header>
+    <!-- হিরো সেকশন -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-eyebrow">Handmade in small batches</p>
+            <h1>Threads of<br><em>Quiet Beauty</em></h1>
+            <p class="hero-sub">Each piece is hand-embroidered with natural fibers, one stitch at a time. No two are ever alike.</p>
+            <a href="shop.html" class="btn btn-primary">Explore the Collection</a>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-placeholder">
+                <!-- এখানে আপনার এমব্রয়ডারি ডিজাইনের ছবি দিন -->
+                <span>🧵</span>
+                <p>Your embroidery<br>artwork here</p>
+            </div>
+        </div>
+    </section>
 
-<section id="services">
-  <div class="container">
-    <div class="sec-title">
-      <h2>Our <span style="background:linear-gradient(135deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Services</span></h2>
-      <p>Everything you need to launch and scale online</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🎨</div>
-        <h3>Logo & Branding</h3>
-        <p>Custom, unique logos with complete brand identity kits — social media templates included.</p>
-        <div class="price">$29 <small>/ project</small></div>
-        <ul class="feature-list">
-          <li>3 unique concepts</li>
-          <li>Unlimited revisions</li>
-          <li>All source files (AI, PNG, SVG)</li>
-          <li>48-hour delivery</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Order Now</a>
-      </div>
-      <div class="card">
-        <div class="icon">💻</div>
-        <h3>Web Development</h3>
-        <p>Fast, responsive, SEO-optimized websites — WordPress, WooCommerce or custom.</p>
-        <div class="price">$99 <small>/ project</small></div>
-        <ul class="feature-list">
-          <li>Mobile responsive</li>
-          <li>SEO optimized</li>
-          <li>5-page starter site</li>
-          <li>30-day support</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Order Now</a>
-      </div>
-      <div class="card">
-        <div class="icon">📈</div>
-        <h3>SEO Optimization</h3>
-        <p>Rank on Google's first page with technical SEO, keyword research, and content strategy.</p>
-        <div class="price">$49 <small>/ month</small></div>
-        <ul class="feature-list">
-          <li>On-page + technical audit</li>
-          <li>15 backlinks/month</li>
-          <li>Keyword research</li>
-          <li>Monthly reporting</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Order Now</a>
-      </div>
-      <div class="card">
-        <div class="icon">✍️</div>
-        <h3>Content Writing</h3>
-        <p>Human-written blog posts, product descriptions, and ad copy that convert.</p>
-        <div class="price">$15 <small>/ article</small></div>
-        <ul class="feature-list">
-          <li>1,000+ words</li>
-          <li>SEO ready</li>
-          <li>Plagiarism free</li>
-          <li>24-hour delivery</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Order Now</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- ফিচার্ড ডিজাইন -->
+    <section class="featured">
+        <div class="section-head">
+            <h2>Featured Pieces</h2>
+            <a href="shop.html" class="link-arrow">View all →</a>
+        </div>
+        <div class="product-grid" id="featuredGrid">
+            <!-- জাভাস্ক্রিপ্ট দিয়ে পপুলেট হবে -->
+        </div>
+    </section>
 
-<section id="contact">
-  <div class="container">
-    <div class="cta">
-      <h2>Ready to <span style="background:linear-gradient(135deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Level Up</span>?</h2>
-      <p>Join 500+ happy businesses. Get your digital project delivered in as little as 48 hours.</p>
-      <a href="mailto:hello@pixelforge.demo" class="btn btn-primary">Order on WhatsApp / bKash</a>
+    <!-- অ্যাবাউট -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <h2>Made by human hands,<br>for human hearts.</h2>
+            <p>We believe in slow craft. Every design begins with a sketch, is transferred to fabric, and then brought to life with needle and thread. Our studio uses only natural fibers and eco-friendly dyes — because beauty shouldn't cost the earth.</p>
+            <p class="about-signature">— The Stitch & Soul Studio</p>
+        </div>
+    </section>
+
+    <!-- কন্টাক্ট -->
+    <section class="contact" id="contact">
+        <h2>Let's create something together</h2>
+        <p>Custom commissions are always welcome. Tell us your idea.</p>
+        <a href="mailto:hello@stitchandsoul.com" class="btn btn-outline">hello@stitchandsoul.com</a>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="site-footer">
+        <p>© 2026 Stitch & Soul. All designs are handmade with care.</p>
+    </footer>
+
+    <!-- কার্ট ড্রয়ার (স্লাইড-ওভার) -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Selection</h3>
+            <button id="cartClose" aria-label="Close cart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your cart is empty. Add a piece you love.</p>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+            <p class="cart-note">Checkout is handled securely via our partner platform.</p>
+        </div>
     </div>
-  </div>
-</section>
+    <div class="cart-overlay" id="cartOverlay"></div>
 
-<footer>
-  <div class="container">
-    © 2025 PixelForge Demo · Built with ❤️ for InfinityFree + WordPress
-  </div>
-</footer>
-
+    <script src="script.js"></script>
 </body>
 </html>
