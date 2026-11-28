@@ -1,98 +1,96 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stitch & Soul — Handmade Embroidery Studio</title>
-    <meta name="description" content="Hand-embroidered art pieces, made with patience and love. Shop unique, one-of-a-kind designs.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stitch & Soul — Handmade Embroidery Studio</title>
+  <meta name="description" content="One-of-a-kind hand-embroidered art. Slow craft, natural fibers, made with patience and love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header" id="siteHeader"></header>
 
-    <!-- নেভিগেশন -->
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="index.html" class="logo">Stitch<span>&</span>Soul</a>
-            <nav class="main-nav">
-                <a href="shop.html">Shop</a>
-                <a href="index.html#about">Our Story</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
-            <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
-                🧵 <span class="cart-count" id="cartCount">0</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- হিরো সেকশন -->
-    <section class="hero">
-        <div class="hero-content">
-            <p class="hero-eyebrow">Handmade in small batches</p>
-            <h1>Threads of<br><em>Quiet Beauty</em></h1>
-            <p class="hero-sub">Each piece is hand-embroidered with natural fibers, one stitch at a time. No two are ever alike.</p>
-            <a href="shop.html" class="btn btn-primary">Explore the Collection</a>
-        </div>
-        <div class="hero-visual">
-            <div class="hero-image-placeholder">
-                <!-- এখানে আপনার এমব্রয়ডারি ডিজাইনের ছবি দিন -->
-                <span>🧵</span>
-                <p>Your embroidery<br>artwork here</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ফিচার্ড ডিজাইন -->
-    <section class="featured">
-        <div class="section-head">
-            <h2>Featured Pieces</h2>
-            <a href="shop.html" class="link-arrow">View all →</a>
-        </div>
-        <div class="product-grid" id="featuredGrid">
-            <!-- জাভাস্ক্রিপ্ট দিয়ে পপুলেট হবে -->
-        </div>
-    </section>
-
-    <!-- অ্যাবাউট -->
-    <section class="about" id="about">
-        <div class="about-inner">
-            <h2>Made by human hands,<br>for human hearts.</h2>
-            <p>We believe in slow craft. Every design begins with a sketch, is transferred to fabric, and then brought to life with needle and thread. Our studio uses only natural fibers and eco-friendly dyes — because beauty shouldn't cost the earth.</p>
-            <p class="about-signature">— The Stitch & Soul Studio</p>
-        </div>
-    </section>
-
-    <!-- কন্টাক্ট -->
-    <section class="contact" id="contact">
-        <h2>Let's create something together</h2>
-        <p>Custom commissions are always welcome. Tell us your idea.</p>
-        <a href="mailto:hello@stitchandsoul.com" class="btn btn-outline">hello@stitchandsoul.com</a>
-    </section>
-
-    <!-- ফুটার -->
-    <footer class="site-footer">
-        <p>© 2026 Stitch & Soul. All designs are handmade with care.</p>
-    </footer>
-
-    <!-- কার্ট ড্রয়ার (স্লাইড-ওভার) -->
-    <div class="cart-drawer" id="cartDrawer">
-        <div class="cart-drawer-header">
-            <h3>Your Selection</h3>
-            <button id="cartClose" aria-label="Close cart">✕</button>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <p class="cart-empty">Your cart is empty. Add a piece you love.</p>
-        </div>
-        <div class="cart-drawer-footer">
-            <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
-            <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
-            <p class="cart-note">Checkout is handled securely via our partner platform.</p>
-        </div>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Handmade in small batches</p>
+      <h1>Threads of<br><em>Quiet Beauty</em></h1>
+      <p class="hero-sub">Each piece is hand-embroidered with natural fibers, one stitch at a time. No two are ever alike.</p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn btn-primary">Shop the Collection</a>
+        <a href="custom.html" class="btn btn-outline">Design Your Own</a>
+      </div>
     </div>
-    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="hero-visual">
+      <div class="hero-art" id="heroArt"></div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <section class="featured" style="padding-top:2rem">
+    <div class="section-head">
+      <h2>Featured Pieces</h2>
+      <a href="shop.html" class="link-arrow">View all →</a>
+    </div>
+    <div class="product-grid" id="featuredGrid"></div>
+  </section>
+
+  <section style="background:var(--cream)">
+    <div style="max-width:900px;margin:0 auto;text-align:center">
+      <h2>How it Works</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:2.5rem">
+        <div><div style="font-size:2.5rem;margin-bottom:.75rem">🎨</div><h3 style="font-size:1.1rem;margin-bottom:.5rem">Choose or Design</h3><p>Pick a finished piece, or draw your own design on our canvas.</p></div>
+        <div><div style="font-size:2.5rem;margin-bottom:.75rem">🧵</div><h3 style="font-size:1.1rem;margin-bottom:.5rem">We Stitch</h3><p>Your design is hand-embroidered with natural cotton floss.</p></div>
+        <div><div style="font-size:2.5rem;margin-bottom:.75rem">📦</div><h3 style="font-size:1.1rem;margin-bottom:.5rem">Shipped to You</h3><p>Worldwide shipping in a gift-ready wooden hoop frame.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--ink);color:var(--bone);text-align:center">
+    <div style="max-width:680px;margin:0 auto">
+      <h2 style="color:var(--bone)">Made by human hands,<br>for human hearts.</h2>
+      <p style="color:#c9c2b5;margin-top:1.5rem;font-size:1.05rem">We believe in slow craft. Every design begins with a sketch, is transferred to fabric, and then brought to life with needle and thread.</p>
+      <a href="about.html" class="btn btn-gold" style="margin-top:2rem">Read Our Story</a>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- Cart -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header"><h3>Your Cart</h3><button id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary btn-full" id="checkoutOpenBtn">Checkout</button>
+      <p class="cart-note">Secure checkout via WhatsApp or Email</p>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-inner">
+      <button class="modal-close" id="checkoutClose">✕</button>
+      <h2>Complete Your Order</h2>
+      <p style="color:var(--olive);margin-bottom:1.5rem">Total: <strong id="checkoutTotal" style="color:var(--brown)">$0.00</strong></p>
+      <div class="form-group"><label>Your Name *</label><input id="ckName" required></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input id="ckPhone" required></div>
+      <div class="form-group"><label>Shipping Address *</label><textarea id="ckAddr" rows="2" required></textarea></div>
+      <div class="form-group"><label>Notes (optional)</label><textarea id="ckNotes" rows="2"></textarea></div>
+      <div class="checkout-btns">
+        <button class="btn-whatsapp" id="orderWhatsapp">Order via WhatsApp</button>
+        <button class="btn-email" id="orderEmail">Order via Email</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Hero art = first featured product
+    document.getElementById('heroArt').innerHTML = PRODUCTS[0].art;
+  </script>
 </body>
 </html>
