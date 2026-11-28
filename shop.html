@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — Stitch & Soul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">Stitch<span>&</span>Soul</a>
+            <nav class="main-nav">
+                <a href="shop.html">Shop</a>
+                <a href="index.html#about">Our Story</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+                🧵 <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="shop-main">
+        <div class="shop-header">
+            <h1>The Collection</h1>
+            <p>One-of-a-kind hand-embroidered pieces. Each is signed and numbered.</p>
+        </div>
+
+        <div class="shop-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="floral">Floral</button>
+            <button class="filter-btn" data-filter="abstract">Abstract</button>
+            <button class="filter-btn" data-filter="botanical">Botanical</button>
+        </div>
+
+        <div class="product-grid" id="shopGrid">
+            <!-- জাভাস্ক্রিপ্ট দিয়ে পপুলেট হবে -->
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Stitch & Soul. All designs are handmade with care.</p>
+    </footer>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Selection</h3>
+            <button id="cartClose" aria-label="Close cart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+            <p class="cart-note">Checkout is handled securely via our partner platform.</p>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
