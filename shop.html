@@ -1,66 +1,57 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop — Stitch & Soul</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop — Stitch & Soul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="index.html" class="logo">Stitch<span>&</span>Soul</a>
-            <nav class="main-nav">
-                <a href="shop.html">Shop</a>
-                <a href="index.html#about">Our Story</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
-            <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
-                🧵 <span class="cart-count" id="cartCount">0</span>
-            </button>
-        </div>
-    </header>
-
-    <main class="shop-main">
-        <div class="shop-header">
-            <h1>The Collection</h1>
-            <p>One-of-a-kind hand-embroidered pieces. Each is signed and numbered.</p>
-        </div>
-
-        <div class="shop-filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="floral">Floral</button>
-            <button class="filter-btn" data-filter="abstract">Abstract</button>
-            <button class="filter-btn" data-filter="botanical">Botanical</button>
-        </div>
-
-        <div class="product-grid" id="shopGrid">
-            <!-- জাভাস্ক্রিপ্ট দিয়ে পপুলেট হবে -->
-        </div>
-    </main>
-
-    <footer class="site-footer">
-        <p>© 2026 Stitch & Soul. All designs are handmade with care.</p>
-    </footer>
-
-    <div class="cart-drawer" id="cartDrawer">
-        <div class="cart-drawer-header">
-            <h3>Your Selection</h3>
-            <button id="cartClose" aria-label="Close cart">✕</button>
-        </div>
-        <div class="cart-items" id="cartItems"></div>
-        <div class="cart-drawer-footer">
-            <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
-            <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
-            <p class="cart-note">Checkout is handled securely via our partner platform.</p>
-        </div>
+  <header class="site-header" id="siteHeader"></header>
+  <main class="shop-main">
+    <div class="shop-header">
+      <h1>The Collection</h1>
+      <p>One-of-a-kind hand-embroidered pieces. Each signed and numbered.</p>
     </div>
-    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="shop-controls">
+      <input type="search" class="search-input" id="searchInput" placeholder="Search pieces…">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="floral">Floral</button>
+      <button class="filter-btn" data-filter="botanical">Botanical</button>
+      <button class="filter-btn" data-filter="abstract">Abstract</button>
+    </div>
+    <div class="product-grid" id="shopGrid" style="padding:0 1.5rem"></div>
+  </main>
+  <footer class="site-footer" id="siteFooter"></footer>
 
-    <script src="script.js"></script>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header"><h3>Your Cart</h3><button id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary btn-full" id="checkoutOpenBtn">Checkout</button>
+      <p class="cart-note">Secure checkout via WhatsApp or Email</p>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-inner">
+      <button class="modal-close" id="checkoutClose">✕</button>
+      <h2>Complete Your Order</h2>
+      <p style="color:var(--olive);margin-bottom:1.5rem">Total: <strong id="checkoutTotal" style="color:var(--brown)">$0.00</strong></p>
+      <div class="form-group"><label>Your Name *</label><input id="ckName" required></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input id="ckPhone" required></div>
+      <div class="form-group"><label>Shipping Address *</label><textarea id="ckAddr" rows="2" required></textarea></div>
+      <div class="form-group"><label>Notes (optional)</label><textarea id="ckNotes" rows="2"></textarea></div>
+      <div class="checkout-btns">
+        <button class="btn-whatsapp" id="orderWhatsapp">Order via WhatsApp</button>
+        <button class="btn-email" id="orderEmail">Order via Email</button>
+      </div>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
