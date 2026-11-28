@@ -1,504 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Love Proposal 💖</title>
-
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    body{
-      overflow-x:hidden;
-      background:
-      radial-gradient(circle at top left,#ffd6ec,#ffe8f5,#fff0f8),
-      linear-gradient(to bottom,#ffd6ec,#ffe8f5,#fff0f8);
-      min-height:100vh;
-      color:white;
-      position:relative;
-    }
-
-    .glow{
-      position:fixed;
-      width:500px;
-      height:500px;
-      border-radius:50%;
-      filter:blur(150px);
-      z-index:-1;
-      opacity:.5;
-    }
-
-    .g1{
-      background:#ff69b4;
-      top:-150px;
-      left:-150px;
-    }
-
-    .g2{
-      background:#ffb6d9;
-      bottom:-150px;
-      right:-150px;
-    }
-
-    .marquee{
-      width:100%;
-      overflow:hidden;
-      white-space:nowrap;
-      position:fixed;
-      left:0;
-      z-index:100;
-      background:rgba(255,255,255,.2);
-      backdrop-filter:blur(10px);
-      padding:12px 0;
-      font-size:22px;
-      font-weight:bold;
-      color:#ff1493;
-    }
-
-    .top{
-      top:0;
-    }
-
-    .bottom{
-      bottom:0;
-    }
-
-    .track{
-      display:inline-block;
-      animation:marquee 15s linear infinite;
-    }
-
-    @keyframes marquee{
-      from{
-        transform:translateX(0);
-      }
-      to{
-        transform:translateX(-50%);
-      }
-    }
-
-    .rose{
-      position:fixed;
-      top:-50px;
-      font-size:22px;
-      animation:fall linear infinite;
-      z-index:1;
-    }
-
-    @keyframes fall{
-      0%{
-        transform:translateY(-100px) rotate(0deg);
-        opacity:0;
-      }
-      10%{
-        opacity:1;
-      }
-      100%{
-        transform:translateY(120vh) rotate(360deg);
-        opacity:0;
-      }
-    }
-
-    .container{
-      position:relative;
-      z-index:10;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:120px 20px;
-    }
-
-    .heart{
-      font-size:220px;
-      animation:
-      pulse 2s infinite,
-      colorChange 12s linear forwards;
-      transition:1s;
-      color:black;
-      filter:drop-shadow(0 0 30px rgba(255,255,255,.6));
-    }
-
-    @keyframes pulse{
-      0%,100%{
-        transform:scale(1);
-      }
-      50%{
-        transform:scale(1.08);
-      }
-    }
-
-    @keyframes colorChange{
-      from{
-        color:black;
-      }
-      to{
-        color:white;
-      }
-    }
-
-    .count{
-      font-size:70px;
-      font-weight:900;
-      margin-top:20px;
-      background:linear-gradient(to right,#ff1493,#ff69b4,#ff1493);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      animation:blink 1s infinite;
-    }
-
-    @keyframes blink{
-      50%{
-        opacity:.6;
-      }
-    }
-
-    .broken{
-      font-size:180px;
-      margin-top:40px;
-      animation:shake 1s infinite;
-      display:none;
-    }
-
-    @keyframes shake{
-      0%{
-        transform:translateX(0);
-      }
-      25%{
-        transform:translateX(-5px);
-      }
-      50%{
-        transform:translateX(5px);
-      }
-      100%{
-        transform:translateX(0);
-      }
-    }
-
-    .blood{
-      width:10px;
-      height:0;
-      background:red;
-      border-radius:50px;
-      margin:auto;
-      box-shadow:0 0 20px red;
-      transition:2s;
-    }
-
-    .love-box{
-      margin-top:60px;
-      position:relative;
-    }
-
-    .love{
-      font-size:220px;
-      animation:float 4s infinite ease-in-out;
-      filter:drop-shadow(0 0 30px rgba(255,255,255,.8));
-    }
-
-    @keyframes float{
-      0%,100%{
-        transform:translateY(0);
-      }
-      50%{
-        transform:translateY(-15px);
-      }
-    }
-
-    .name{
-      position:absolute;
-      top:50%;
-      left:50%;
-      transform:translate(-50%,-50%);
-      font-size:55px;
-      font-weight:900;
-      background:linear-gradient(to right,#fff,#ffe4f3,#fff);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      text-shadow:0 0 20px #ff69b4;
-      width:100%;
-    }
-
-    .text{
-      margin-top:40px;
-      max-width:900px;
-      color:#c71585;
-      font-size:28px;
-      font-weight:bold;
-      line-height:1.8;
-    }
-
-    .password-box{
-      margin-top:70px;
-      width:100%;
-      max-width:500px;
-      background:rgba(255,255,255,.3);
-      backdrop-filter:blur(20px);
-      border-radius:30px;
-      padding:40px;
-      box-shadow:0 0 40px rgba(255,255,255,.6);
-    }
-
-    .password-box h2{
-      font-size:42px;
-      margin-bottom:25px;
-      background:linear-gradient(to right,#ff1493,#ff69b4);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    input{
-      width:100%;
-      padding:18px;
-      border:none;
-      outline:none;
-      border-radius:20px;
-      font-size:20px;
-      color:#ff1493;
-    }
-
-    button{
-      width:100%;
-      padding:18px;
-      margin-top:20px;
-      border:none;
-      border-radius:20px;
-      font-size:22px;
-      font-weight:bold;
-      color:white;
-      cursor:pointer;
-      background:linear-gradient(to right,#ff1493,#ff69b4,#ff1493);
-      box-shadow:0 0 30px rgba(255,20,147,.7);
-      transition:.3s;
-    }
-
-    button:hover{
-      transform:scale(1.05);
-    }
-
-    .hidden{
-      display:none;
-    }
-
-    .success{
-      margin-top:40px;
-      font-size:40px;
-      color:#ff1493;
-      font-weight:900;
-      animation:blink 1s infinite;
-    }
-
-    .extra{
-      margin-top:70px;
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:20px;
-      width:100%;
-      max-width:1200px;
-    }
-
-    .card{
-      background:rgba(255,255,255,.35);
-      backdrop-filter:blur(15px);
-      border-radius:30px;
-      padding:30px;
-      color:#c71585;
-      font-size:22px;
-      font-weight:bold;
-      box-shadow:0 0 30px rgba(255,255,255,.5);
-      transition:.4s;
-    }
-
-    .card:hover{
-      transform:translateY(-10px) scale(1.03);
-    }
-
-    .footer-title{
-      margin-top:100px;
-      font-size:70px;
-      font-weight:900;
-      background:linear-gradient(to right,#ff1493,#ff69b4,#ff1493);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      animation:blink 1s infinite;
-    }
-
-    .footer-text{
-      margin-top:30px;
-      color:#c71585;
-      font-size:30px;
-      font-weight:bold;
-      max-width:1000px;
-      line-height:1.8;
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelForge — Premium Digital Services</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  :root{--bg:#0a0a0f;--card:#14141f;--accent:#7c5cff;--accent2:#00d4ff;--txt:#e8e8f0;--muted:#9494a8}
+  body{background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  
+  /* NAV */
+  nav{position:sticky;top:0;backdrop-filter:blur(20px);background:rgba(10,10,15,.8);border-bottom:1px solid #ffffff10;z-index:100}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;transition:.3s}
+  .nav-links a:hover{color:var(--txt)}
+  .btn{padding:12px 28px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block;transition:.3s;border:none;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(124,92,255,.5)}
+  .btn-ghost{border:1px solid #ffffff20;color:var(--txt)}
+  .btn-ghost:hover{background:#ffffff10}
+  
+  /* HERO */
+  .hero{padding:120px 0 80px;text-align:center;position:relative}
+  .hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(124,92,255,.3),transparent 70%);filter:blur(80px);z-index:-1}
+  .badge{display:inline-block;padding:8px 18px;background:#ffffff0a;border:1px solid #ffffff15;border-radius:100px;font-size:.85rem;color:var(--accent2);margin-bottom:24px}
+  .hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1.15;margin-bottom:24px}
+  .hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 40px}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;justify-content:center;gap:60px;margin-top:80px;flex-wrap:wrap}
+  .stat h3{font-size:2.2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stat p{color:var(--muted);font-size:.9rem}
+  
+  /* SERVICES */
+  section{padding:80px 0}
+  .sec-title{text-align:center;margin-bottom:60px}
+  .sec-title h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;margin-bottom:12px}
+  .sec-title p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid #ffffff0d;border-radius:16px;padding:32px;transition:.35s;position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.35s}
+  .card:hover{transform:translateY(-6px);border-color:#ffffff1a;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .card:hover::before{opacity:1}
+  .icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(0,212,255,.2));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:20px}
+  .card h3{font-size:1.3rem;margin-bottom:12px}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+  .price{font-size:1.6rem;font-weight:700;color:var(--accent2);margin-bottom:20px}
+  .price small{font-size:.85rem;color:var(--muted);font-weight:400}
+  .feature-list{list-style:none;margin-bottom:24px}
+  .feature-list li{color:var(--muted);font-size:.9rem;padding:6px 0;display:flex;align-items:center;gap:10px}
+  .feature-list li::before{content:'✓';color:var(--accent2);font-weight:700}
+  .card .btn{width:100%;text-align:center}
+  
+  /* CTA */
+  .cta{background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(0,212,255,.1));border:1px solid #ffffff10;border-radius:24px;padding:60px 40px;text-align:center;margin:40px 0}
+  .cta h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:16px}
+  .cta p{color:var(--muted);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+  
+  /* FOOTER */
+  footer{border-top:1px solid #ffffff10;padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem}
+  
+  @media(max-width:768px){
+    .nav-links{display:none}
+    .stats{gap:30px}
+    .stat h3{font-size:1.6rem}
+  }
+</style>
 </head>
 <body>
 
-<div class="glow g1"></div>
-<div class="glow g2"></div>
-
-<div class="marquee top">
-  <div class="track">
-    💖 Life Line Medical 💖 Life Line Medical 💖 Life Line Medical 💖 Life Line Medical 💖
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">PixelForge</div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Get Started</a>
   </div>
-</div>
+</nav>
 
-<div class="marquee bottom">
-  <div class="track">
-    🌸 Forever Love Forever 🌸 Forever Love Forever 🌸 Forever Love Forever 🌸
-  </div>
-</div>
-
-<div class="container">
-
-  <div class="heart" id="heart">🖤</div>
-
-  <div class="count" id="count">12</div>
-
-  <div class="broken" id="broken">💔</div>
-
-  <div class="blood" id="blood"></div>
-
-  <div class="love-box">
-    <div class="love">💖</div>
-
-    <div class="name">
-      Tinku Purkait
+<header class="hero">
+  <div class="container">
+    <div class="badge">✦ Trusted by 500+ businesses worldwide</div>
+    <h1>Premium <span>Digital Services</span><br>That Grow Your Brand</h1>
+    <p>Logo design, web development, SEO, and content marketing — delivered by experts, priced for everyone.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn btn-primary">View Pricing</a>
+      <a href="#portfolio" class="btn btn-ghost">See Portfolio</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><h3>1,200+</h3><p>Projects Delivered</p></div>
+      <div class="stat"><h3>4.9/5</h3><p>Client Rating</p></div>
+      <div class="stat"><h3>24h</h3><p>Avg. Response</p></div>
+      <div class="stat"><h3>100%</h3><p>Satisfaction</p></div>
     </div>
   </div>
+</header>
 
-  <div class="text">
-    🌷 তুমি আমার জীবনের সবচেয়ে সুন্দর অনুভূতি... <br><br>
-    💕 তোমার হাসির মাঝেই আমি আমার পৃথিবী খুঁজে পাই... <br><br>
-    ✨ আমি চাই আমার প্রতিটা মুহূর্ত তোমার হাত ধরে কাটুক... <br><br>
-    💖 তুমি কি আমার জীবনের সবচেয়ে সুন্দর অধ্যায় হয়ে থাকবে?
-  </div>
-
-  <div class="password-box">
-
-    <h2>Enter Love Password 💘</h2>
-
-    <input type="password" id="pass" placeholder="Enter Secret Password">
-
-    <button onclick="checkPassword()">
-      Unlock My Heart 💖
-    </button>
-
-    <div class="success hidden" id="success">
-      💍 YES! Welcome My Queen 💍
+<section id="services">
+  <div class="container">
+    <div class="sec-title">
+      <h2>Our <span style="background:linear-gradient(135deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Services</span></h2>
+      <p>Everything you need to launch and scale online</p>
     </div>
-
-  </div>
-
-  <div class="extra">
-
-    <div class="card">
-      🌸 তোমার হাসি আমার পৃথিবীর সবচেয়ে সুন্দর আলো
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Logo & Branding</h3>
+        <p>Custom, unique logos with complete brand identity kits — social media templates included.</p>
+        <div class="price">$29 <small>/ project</small></div>
+        <ul class="feature-list">
+          <li>3 unique concepts</li>
+          <li>Unlimited revisions</li>
+          <li>All source files (AI, PNG, SVG)</li>
+          <li>48-hour delivery</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order Now</a>
+      </div>
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Fast, responsive, SEO-optimized websites — WordPress, WooCommerce or custom.</p>
+        <div class="price">$99 <small>/ project</small></div>
+        <ul class="feature-list">
+          <li>Mobile responsive</li>
+          <li>SEO optimized</li>
+          <li>5-page starter site</li>
+          <li>30-day support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order Now</a>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>SEO Optimization</h3>
+        <p>Rank on Google's first page with technical SEO, keyword research, and content strategy.</p>
+        <div class="price">$49 <small>/ month</small></div>
+        <ul class="feature-list">
+          <li>On-page + technical audit</li>
+          <li>15 backlinks/month</li>
+          <li>Keyword research</li>
+          <li>Monthly reporting</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order Now</a>
+      </div>
+      <div class="card">
+        <div class="icon">✍️</div>
+        <h3>Content Writing</h3>
+        <p>Human-written blog posts, product descriptions, and ad copy that convert.</p>
+        <div class="price">$15 <small>/ article</small></div>
+        <ul class="feature-list">
+          <li>1,000+ words</li>
+          <li>SEO ready</li>
+          <li>Plagiarism free</li>
+          <li>24-hour delivery</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order Now</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="card">
-      💖 প্রতিটি হৃদস্পন্দনে শুধু তোমাকেই অনুভব করি
+<section id="contact">
+  <div class="container">
+    <div class="cta">
+      <h2>Ready to <span style="background:linear-gradient(135deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Level Up</span>?</h2>
+      <p>Join 500+ happy businesses. Get your digital project delivered in as little as 48 hours.</p>
+      <a href="mailto:hello@pixelforge.demo" class="btn btn-primary">Order on WhatsApp / bKash</a>
     </div>
-
-    <div class="card">
-      ✨ তোমার সাথে কাটানো প্রতিটা মুহূর্ত স্বপ্নের মতো
-    </div>
-
   </div>
+</section>
 
-  <div class="footer-title">
-    Will You Be Mine Forever? 💍
+<footer>
+  <div class="container">
+    © 2025 PixelForge Demo · Built with ❤️ for InfinityFree + WordPress
   </div>
-
-  <div class="footer-text">
-    তুমি যদি হ্যাঁ বলো... তাহলে আমার পুরো পৃথিবীটা সবচেয়ে সুন্দর হয়ে যাবে 💗
-  </div>
-
-</div>
-
-<script>
-
-  for(let i=0;i<50;i++){
-
-    let rose=document.createElement('div');
-
-    rose.className='rose';
-
-    rose.innerHTML=Math.random()>0.5?'🤍':'🖤';
-
-    rose.style.left=Math.random()*100+'%';
-
-    rose.style.animationDuration=
-    (Math.random()*8+6)+'s';
-
-    rose.style.fontSize=
-    (Math.random()*20+15)+'px';
-
-    rose.style.animationDelay=
-    Math.random()*5+'s';
-
-    document.body.appendChild(rose);
-
-  }
-
-  let time=12;
-
-  let count=document.getElementById('count');
-
-  let heart=document.getElementById('heart');
-
-  let broken=document.getElementById('broken');
-
-  let blood=document.getElementById('blood');
-
-  let interval=setInterval(()=>{
-
-    time--;
-
-    count.innerHTML=time;
-
-    if(time<=0){
-
-      clearInterval(interval);
-
-      heart.style.display='none';
-
-      broken.style.display='block';
-
-      blood.style.height='180px';
-
-    }
-
-  },1000);
-
-  function checkPassword(){
-
-    let pass=
-    document.getElementById('pass').value;
-
-    if(pass==="Tinkubs1135"){
-
-      document
-      .getElementById('success')
-      .classList.remove('hidden');
-
-    }else{
-
-      alert("Wrong Password 💔");
-
-    }
-
-  }
-
-</script>
+</footer>
 
 </body>
 </html>
