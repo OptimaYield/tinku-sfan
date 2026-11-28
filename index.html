@@ -1,96 +1,722 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stitch & Soul — Handmade Embroidery Studio</title>
-  <meta name="description" content="One-of-a-kind hand-embroidered art. Slow craft, natural fibers, made with patience and love.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অনুভূতি — ইন্টার্যাক্টিভ এক্সপেরিয়েন্স</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --text: #f0ede8;
+      --muted: #6b6b6b;
+      --accent: #ff3b2f;
+      --accent-glow: rgba(255, 59, 47, 0.15);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ---------- কাস্টম কার্সর ---------- */
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid rgba(255, 59, 47, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo), border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .cursor-ring.hovering {
+      width: 70px;
+      height: 70px;
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* ---------- নয়েজ ওভারলে ---------- */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 9997;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- গ্রিড ব্যাকগ্রাউন্ড ---------- */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* ---------- নেভিগেশন ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: difference;
+    }
+
+    .logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 400;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #fff;
+      transition: width 0.4s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ---------- হিরো সেকশন ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      position: relative;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .char {
+      display: inline-block;
+      transition: transform 0.6s var(--ease-out-expo), color 0.3s ease;
+      will-change: transform;
+    }
+
+    .hero-title .char:hover {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ---------- ম্যাগনেটিক বাটন ---------- */
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-flex;
+      gap: 1rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .btn-magnetic {
+      padding: 1rem 2.5rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s ease, color 0.4s ease;
+      border-radius: 100px;
+    }
+
+    .btn-magnetic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      border-radius: inherit;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.5s var(--ease-out-expo);
+      z-index: -1;
+    }
+
+    .btn-magnetic:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-magnetic:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-magnetic .btn-text {
+      display: inline-block;
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .btn-magnetic:hover .btn-text {
+      transform: translateX(4px);
+    }
+
+    /* ---------- ফ্লোটিং ইমেজ কার্ড (কার্সর ফলোয়ার) ---------- */
+    .floating-card {
+      position: fixed;
+      width: 220px;
+      height: 280px;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transform: scale(0.8) rotate(-5deg);
+      transition: opacity 0.4s ease, transform 0.4s var(--ease-out-expo);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .floating-card.visible {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .floating-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .floating-card .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .floating-card .card-overlay span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #fff;
+    }
+
+    /* ---------- স্পটলাইট রিভিল সেকশন ---------- */
+    .spotlight-section {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 2rem;
+    }
+
+    .spotlight-wrapper {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .spotlight-base {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .spotlight-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      text-align: center;
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 0.1s ease-out;
+      pointer-events: none;
+    }
+
+    /* ---------- ফিচার গ্রিড ---------- */
+    .features {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .features-header {
+      margin-bottom: 4rem;
+    }
+
+    .features-header h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .features-header h2 span {
+      color: var(--accent);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s var(--ease-out-expo);
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(255,59,47,0.2);
+      transform: translateY(-4px);
+    }
+
+    .feature-number {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ---------- ফুটার ---------- */
+    footer {
+      padding: 4rem 3rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    footer .footer-left {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer .footer-right {
+      display: flex;
+      gap: 2rem;
+    }
+
+    footer .footer-right a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.3s ease;
+    }
+
+    footer .footer-right a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- স্ক্রল ইন্ডিকেটর ---------- */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--muted);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      z-index: 5;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--muted), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ---------- রেসপন্সিভ ---------- */
+    @media (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .nav-links a { font-size: 0.65rem; }
+      .hero-title { font-size: clamp(2.5rem, 14vw, 5rem); }
+      .floating-card { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .btn-magnetic { cursor: pointer; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .floating-card { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header" id="siteHeader"></header>
 
-  <section class="hero">
+  <!-- কাস্টম কার্সর -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="noise"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- নেভিগেশন -->
+  <nav>
+    <div class="logo">অনুভূতি®</div>
+    <ul class="nav-links">
+      <li><a href="#work">কাজ</a></li>
+      <li><a href="#about">সম্পর্কে</a></li>
+      <li><a href="#contact">যোগাযোগ</a></li>
+    </ul>
+  </nav>
+
+  <!-- হিরো সেকশন -->
+  <section class="hero" id="home">
     <div class="hero-content">
-      <p class="hero-eyebrow">Handmade in small batches</p>
-      <h1>Threads of<br><em>Quiet Beauty</em></h1>
-      <p class="hero-sub">Each piece is hand-embroidered with natural fibers, one stitch at a time. No two are ever alike.</p>
+      <div class="eyebrow">ইন্টার্যাক্টিভ ডিজাইন স্টুডিও</div>
+      <h1 class="hero-title">
+        <span class="line"><span class="char">অ</span><span class="char">নু</span><span class="char">ভূ</span><span class="char">তি</span></span>
+        <span class="line"><span class="char">ছোঁ</span><span class="char">য়</span><span class="char">া</span></span>
+      </h1>
+      <p class="hero-subtitle">
+        আমরা এমন ওয়েবসাইট তৈরি করি যা <strong>আপনার নড়াচড়ায় সাড়া দেয়</strong>। 
+        স্থির নয়—জীবন্ত। প্রতিটি স্ক্রল, প্রতিটি হোভার, প্রতিটি মুহূর্ত।
+      </p>
       <div class="hero-cta">
-        <a href="shop.html" class="btn btn-primary">Shop the Collection</a>
-        <a href="custom.html" class="btn btn-outline">Design Your Own</a>
+        <button class="btn-magnetic" data-magnetic>
+          <span class="btn-text">কাজ দেখুন →</span>
+        </button>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-art" id="heroArt"></div>
+
+    <div class="scroll-hint">
+      <span>স্ক্রল</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <!-- ফ্লোটিং কার্ড -->
+    <div class="floating-card" id="floatingCard">
+      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&q=80" alt="interactive design">
+      <div class="card-overlay"><span>লাইভ প্রজেক্ট</span></div>
     </div>
   </section>
 
-  <section class="featured" style="padding-top:2rem">
-    <div class="section-head">
-      <h2>Featured Pieces</h2>
-      <a href="shop.html" class="link-arrow">View all →</a>
-    </div>
-    <div class="product-grid" id="featuredGrid"></div>
-  </section>
-
-  <section style="background:var(--cream)">
-    <div style="max-width:900px;margin:0 auto;text-align:center">
-      <h2>How it Works</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:2.5rem">
-        <div><div style="font-size:2.5rem;margin-bottom:.75rem">🎨</div><h3 style="font-size:1.1rem;margin-bottom:.5rem">Choose or Design</h3><p>Pick a finished piece, or draw your own design on our canvas.</p></div>
-        <div><div style="font-size:2.5rem;margin-bottom:.75rem">🧵</div><h3 style="font-size:1.1rem;margin-bottom:.5rem">We Stitch</h3><p>Your design is hand-embroidered with natural cotton floss.</p></div>
-        <div><div style="font-size:2.5rem;margin-bottom:.75rem">📦</div><h3 style="font-size:1.1rem;margin-bottom:.5rem">Shipped to You</h3><p>Worldwide shipping in a gift-ready wooden hoop frame.</p></div>
+  <!-- স্পটলাইট রিভিল সেকশন -->
+  <section class="spotlight-section" id="work">
+    <div class="spotlight-wrapper">
+      <div class="spotlight-base">
+        আমরা বিশ্বাস করি ডিজাইন শুধু দেখার জন্য নয়—<br>অনুভব করার জন্য।
+      </div>
+      <div class="spotlight-reveal" id="spotlightReveal">
+        আমরা বিশ্বাস করি ডিজাইন শুধু দেখার জন্য নয়—<br>অনুভব করার জন্য।
       </div>
     </div>
   </section>
 
-  <section style="background:var(--ink);color:var(--bone);text-align:center">
-    <div style="max-width:680px;margin:0 auto">
-      <h2 style="color:var(--bone)">Made by human hands,<br>for human hearts.</h2>
-      <p style="color:#c9c2b5;margin-top:1.5rem;font-size:1.05rem">We believe in slow craft. Every design begins with a sketch, is transferred to fabric, and then brought to life with needle and thread.</p>
-      <a href="about.html" class="btn btn-gold" style="margin-top:2rem">Read Our Story</a>
+  <!-- ফিচার গ্রিড -->
+  <section class="features" id="about">
+    <div class="features-header">
+      <h2>যা আমরা <span>তৈরি করি</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-number">০১</div>
+        <h3>কার্সর-ড্রিভেন এক্সপেরিয়েন্স</h3>
+        <p>মাউসের প্রতিটি নড়াচড়ায় ওয়েবসাইটের গল্প বদলে যায়। ব্যবহারকারীই এখানে পরিচালক।</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-number">০২</div>
+        <h3>ক্লিপ-পাথ রিভিল</h3>
+        <p>গোপন স্তর উন্মোচিত হয় ঠিক যেখানে আপনি স্পর্শ করেন। একটি সহজ কিন্তু শক্তিশালী ইন্টারঅ্যাকশন।</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-number">০৩</div>
+        <h3>ম্যাগনেটিক টাইপোগ্রাফি</h3>
+        <p>অক্ষরগুলো কার্সরের কাছে আসতে চায়, আবার দূরে সরে যায়। টাইপোগ্রাফিক মাধুর্য।</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-number">০৪</div>
+        <h3>ফ্লুইড মোশন</h3>
+        <p>প্রতিটি অ্যানিমেশন ইনর্শিয়া দিয়ে তৈরি—কোনো কিছুরই তাড়াহুড়ো নেই। সবকিছু প্রবাহিত হয়।</p>
+      </div>
     </div>
   </section>
 
-  <footer class="site-footer" id="siteFooter"></footer>
-
-  <!-- Cart -->
-  <div class="cart-drawer" id="cartDrawer">
-    <div class="cart-drawer-header"><h3>Your Cart</h3><button id="cartClose">✕</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-drawer-footer">
-      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-      <button class="btn btn-primary btn-full" id="checkoutOpenBtn">Checkout</button>
-      <p class="cart-note">Secure checkout via WhatsApp or Email</p>
+  <!-- ফুটার -->
+  <footer id="contact">
+    <div class="footer-left">© ২০২৬ অনুভূতি স্টুডিও। সর্বস্বত্ব সংরক্ষিত।</div>
+    <div class="footer-right">
+      <a href="#">ইনস্টাগ্রাম</a>
+      <a href="#">ড্রিবল</a>
+      <a href="#">গিটহাব</a>
     </div>
-  </div>
-  <div class="cart-overlay" id="cartOverlay"></div>
+  </footer>
 
-  <!-- Checkout Modal -->
-  <div class="modal" id="checkoutModal">
-    <div class="modal-inner">
-      <button class="modal-close" id="checkoutClose">✕</button>
-      <h2>Complete Your Order</h2>
-      <p style="color:var(--olive);margin-bottom:1.5rem">Total: <strong id="checkoutTotal" style="color:var(--brown)">$0.00</strong></p>
-      <div class="form-group"><label>Your Name *</label><input id="ckName" required></div>
-      <div class="form-group"><label>Phone / WhatsApp *</label><input id="ckPhone" required></div>
-      <div class="form-group"><label>Shipping Address *</label><textarea id="ckAddr" rows="2" required></textarea></div>
-      <div class="form-group"><label>Notes (optional)</label><textarea id="ckNotes" rows="2"></textarea></div>
-      <div class="checkout-btns">
-        <button class="btn-whatsapp" id="orderWhatsapp">Order via WhatsApp</button>
-        <button class="btn-email" id="orderEmail">Order via Email</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
   <script>
-    // Hero art = first featured product
-    document.getElementById('heroArt').innerHTML = PRODUCTS[0].art;
-  </script>
-</body>
-</html>
+    (function() {
+      'use strict';
+
+      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ---------- কাস্টম কার্সর ----------
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+      let dotX = 0, dotY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateCursor() {
+        // ডট খুব দ্রুত ফলো করে
+        dotX += (mouseX - dotX) * 0.8;
+        dotY += (mouseY - dotY) * 0.8;
+        dot.style.transform = `translate(${dotX - 3}px, ${dotY - 3}px)`;
+
+        // রিং ধীরে ফলো করে (lerp)
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+        ring.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      if (!isCoarse && !prefersReduced) {
+        animateCursor();
+      } else {
+        dot.style.display = 'none';
+        ring.style.display = 'none';
+      }
+
+      // ---------- হোভার ইফেক্ট ----------
+      const hoverTargets = document.querySelectorAll('a, button, .feature-card, .btn-magnetic');
+      hoverTargets.forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+      });
+
+      // ---------- ফ্লোটিং কার্ড ----------
+      const card = document.getElementById('floatingCard');
+      const hero = document.querySelector('.hero');
+      let cardX = 0, cardY = 0;
+
+      if (!isCoarse && !prefersReduced) {
+        hero.addEventListener('mouseenter', () => card.classList.add('visible'));
+        hero.addEventListener('mouseleave', () => card.classList.remove('visible'));
+
+        document.addEventListener('mousemove', (e) => {
+          // কার্ড কার্সরের চেয়ে কিছুটা পিছিয়ে চলে (inertia)
+          cardX += (e.clientX + 30 - cardX) * 0.08;
+          cardY += (e.clientY - 140 - cardY) * 0.08;
+          card.style.left = cardX + 'px';
+          card.style.top = cardY + 'px';
+        });
+      }
+
+      // ---------- ম্যাগনেটিক বাটন ----------
+      if (!isCoarse && !prefersReduced) {
+        document.querySelectorAll('[data-magnetic]').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0, 0)';
+          });
+        });
+      }
+
+      // ---------- ম্যাগনেটিক টাইপোগ্রাফি ----------
+      if (!isCoarse && !prefersReduced) {
+        const chars = document.querySelectorAll('.hero-title .char');
+        const title = document.querySelector('.hero-title');
+
+        title.addEventListener('mousemove', (e) => {
+          chars.forEach(char => {
+            const rect = char.getBoundingClientRect();
+            const charCenterX = rect.left + rect.width / 2;
+            const charCenterY = rect.top + rect.height / 2;
+            const distX = e.clientX - charCenterX;
+            const distY = e.clientY - charCenterY;
+            const dist = Math.sqrt(distX * distX + distY * distY);
+            const maxDist = 200;
+
+            if (dist < maxDist) {
+              const force = (maxDist - dist) / maxDist;
+              const moveX = (distX / dist) * force * 15;
+              const moveY = (distY / dist) * force * 15;
+              char.style.transform = `translate
