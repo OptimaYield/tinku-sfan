@@ -8,12 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ============================================================
-       SUTO — HAUTE COUTURE EMBROIDERY ATELIER
-       Design Language: Warm Minimalism · Editorial · Thread Motion
-       Palette: Charcoal · Cream · Antique Gold · Madder Red
-       ============================================================ */
-
     :root {
       --ink: #0e0c0a;
       --ink-soft: #1a1613;
@@ -84,8 +78,15 @@
       background: var(--ink);
       display: flex; align-items: center; justify-content: center;
       transition: opacity 0.8s ease, visibility 0.8s ease;
+      /* CSS Fail-safe: 3s por automatically hide hobe jodi JS fail o kore */
+      animation: forceHide 0s ease 3s forwards; 
     }
     .loader.done { opacity: 0; visibility: hidden; }
+    
+    @keyframes forceHide {
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
     .loader-svg { width: 200px; height: 60px; }
     .loader-svg path {
       stroke: var(--gold);
@@ -360,4 +361,5 @@
     @media (max-width: 1024px) {
       .hero { grid-template-columns: 1fr; gap: 2rem; padding: 6rem 2rem 3rem; min-height: auto; }
       .hero-right { height: 50vh; }
-      .manifesto-grid { grid-templ
+      .manifesto-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .bento-grid { grid-template-columns: repeat(2,
