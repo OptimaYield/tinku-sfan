@@ -3,720 +3,361 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>অনুভূতি — ইন্টার্যাক্টিভ এক্সপেরিয়েন্স</title>
+  <title>SUTO — সুতোয় গাঁথা গল্প | Haute Couture Embroidery Atelier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ============================================================
+       SUTO — HAUTE COUTURE EMBROIDERY ATELIER
+       Design Language: Warm Minimalism · Editorial · Thread Motion
+       Palette: Charcoal · Cream · Antique Gold · Madder Red
+       ============================================================ */
+
     :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --text: #f0ede8;
-      --muted: #6b6b6b;
-      --accent: #ff3b2f;
-      --accent-glow: rgba(255, 59, 47, 0.15);
+      --ink: #0e0c0a;
+      --ink-soft: #1a1613;
+      --cream: #f4efe6;
+      --cream-dim: #e8e1d4;
+      --gold: #c4a35a;
+      --gold-bright: #d4b978;
+      --madder: #8b3a3a;
+      --madder-soft: #a85252;
+      --muted: #8a8078;
+      --thread: #c4a35a;
+      --font-display: 'Cormorant Garamond', 'Noto Serif Bengali', serif;
+      --font-body: 'DM Sans', 'Noto Serif Bengali', sans-serif;
+      --font-bengali: 'Noto Serif Bengali', serif;
+      --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-body);
       overflow-x: hidden;
       cursor: none;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ---------- কাস্টম কার্সর ---------- */
-    .cursor-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
+    ::selection { background: var(--gold); color: var(--ink); }
+
+    /* ---------- THREAD CURSOR ---------- */
+    .cursor-needle {
+      width: 8px; height: 8px;
+      background: var(--gold);
       border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
+      position: fixed; pointer-events: none; z-index: 10000;
       transform: translate(-50%, -50%);
-      transition: transform 0.1s ease;
+      box-shadow: 0 0 12px rgba(196, 163, 90, 0.6);
+      transition: transform 0.08s linear;
     }
-
-    .cursor-ring {
-      width: 40px;
-      height: 40px;
-      border: 1.5px solid rgba(255, 59, 47, 0.5);
+    .cursor-thread {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(196, 163, 90, 0.35);
       border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
+      position: fixed; pointer-events: none; z-index: 9999;
       transform: translate(-50%, -50%);
-      transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo), border-color 0.35s ease, background 0.35s ease;
+      transition: width 0.5s var(--ease-silk), height 0.5s var(--ease-silk),
+                  border-color 0.4s ease, background 0.4s ease;
+    }
+    .cursor-thread.hovering {
+      width: 80px; height: 80px;
+      border-color: var(--gold);
+      background: rgba(196, 163, 90, 0.08);
     }
 
-    .cursor-ring.hovering {
-      width: 70px;
-      height: 70px;
-      border-color: var(--accent);
-      background: var(--accent-glow);
+    /* ---------- GRAIN & THREAD TEXTURE ---------- */
+    .grain {
+      position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ---------- নয়েজ ওভারলে ---------- */
-    .noise {
-      position: fixed;
-      inset: 0;
-      z-index: 9997;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* ---------- LOADER (STITCH REVEAL) ---------- */
+    .loader {
+      position: fixed; inset: 0; z-index: 100000;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
-
-    /* ---------- গ্রিড ব্যাকগ্রাউন্ড ---------- */
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 80px 80px;
+    .loader.done { opacity: 0; visibility: hidden; }
+    .loader-svg { width: 200px; height: 60px; }
+    .loader-svg path {
+      stroke: var(--gold);
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: stitchDraw 1.8s var(--ease-silk) forwards;
     }
+    @keyframes stitchDraw { to { stroke-dashoffset: 0; } }
 
-    /* ---------- নেভিগেশন ---------- */
+    /* ---------- NAVIGATION ---------- */
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
       padding: 1.5rem 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      mix-blend-mode: difference;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.5s ease, padding 0.5s ease;
+    }
+    nav.scrolled {
+      background: rgba(14, 12, 10, 0.92);
+      backdrop-filter: blur(16px);
+      padding: 1rem 3rem;
+      border-bottom: 1px solid rgba(196, 163, 90, 0.1);
+    }
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 600; letter-spacing: 0.15em;
+      color: var(--cream); text-decoration: none; text-transform: uppercase;
+    }
+    .nav-brand span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 0.5rem; list-style: none; }
+    .nav-links button {
+      background: none; border: none; color: var(--muted);
+      font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; cursor: none; padding: 0.6rem 1rem;
+      position: relative; transition: color 0.3s ease;
+    }
+    .nav-links button::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 1px; background: var(--gold); transition: width 0.4s var(--ease-silk);
+    }
+    .nav-links button:hover, .nav-links button.active { color: var(--gold); }
+    .nav-links button:hover::after, .nav-links button.active::after { width: 60%; }
+
+    .nav-toggle { display: none; background: none; border: none; cursor: none; padding: 0.5rem; }
+    .nav-toggle span { display: block; width: 24px; height: 1px; background: var(--cream); margin: 6px 0; transition: 0.3s; }
+
+    /* ---------- PAGES ---------- */
+    .page { display: none; min-height: 100vh; padding-top: 6rem; }
+    .page.active { display: block; animation: pageIn 0.7s var(--ease-silk) forwards; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .logo {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-weight: 400;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: #fff;
-      transition: width 0.4s var(--ease-out-expo);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    /* ---------- হিরো সেকশন ---------- */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 2rem;
-      overflow: hidden;
-    }
-
-    .hero-content {
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      max-width: 1100px;
-    }
-
+    /* ---------- TYPOGRAPHY ---------- */
     .eyebrow {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3em;
-      color: var(--muted);
-      margin-bottom: 2rem;
-      font-weight: 400;
+      font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold); font-weight: 400;
+      margin-bottom: 1.2rem; display: inline-block;
+    }
+    .eyebrow::before { content: '— '; }
+    .section-title {
+      font-family: var(--font-display); font-weight: 300;
+      font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08;
+      letter-spacing: -0.01em; color: var(--cream);
+    }
+    .section-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .bengali-title { font-family: var(--font-bengali); font-weight: 500; }
+    .body-text {
+      font-size: 0.9rem; line-height: 1.9; color: var(--muted);
+      font-weight: 300; max-width: 520px;
     }
 
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 2rem; border: 1px solid rgba(196, 163, 90, 0.3);
+      background: transparent; color: var(--cream); font-family: var(--font-body);
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: none; text-decoration: none; position: relative; overflow: hidden;
+      transition: color 0.5s ease, border-color 0.5s ease;
+    }
+    .btn::before {
+      content: ''; position: absolute; inset: 0; background: var(--gold);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.5s var(--ease-silk); z-index: -1;
+    }
+    .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+    .btn:hover { color: var(--ink); border-color: var(--gold); }
+    .btn .arrow { transition: transform 0.4s var(--ease-silk); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-solid { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    .btn-solid::before { background: var(--cream); }
+    .btn-solid:hover { color: var(--ink); }
+
+    /* ============================================================
+       PAGE: HOME
+       ============================================================ */
+    .hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 0 3rem; gap: 4rem; position: relative;
+    }
+    .hero-left { padding-top: 4rem; }
     .hero-title {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: clamp(3.5rem, 12vw, 9rem);
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      color: var(--text);
-      position: relative;
+      font-family: var(--font-display); font-weight: 300;
+      font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 0.92;
+      letter-spacing: -0.03em; margin-bottom: 2rem;
+    }
+    .hero-title .line { display: block; overflow: hidden; }
+    .hero-title .word { display: inline-block; }
+    .hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .hero-desc { font-size: 0.95rem; line-height: 1.9; color: var(--muted); max-width: 420px; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-right { position: relative; height: 80vh; display: flex; align-items: center; justify-content: center; }
+    .hero-visual {
+      width: 100%; max-width: 480px; aspect-ratio: 3/4;
+      background: var(--ink-soft); position: relative; overflow: hidden;
+    }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: transform 8s var(--ease-silk); }
+    .hero-visual:hover img { transform: scale(1.06); }
+    .hero-visual::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(14,12,10,0.6));
+    }
+    .hero-caption {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 2;
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cream-dim);
     }
 
-    .hero-title .line {
-      display: block;
-      overflow: hidden;
+    .marquee {
+      overflow: hidden; border-top: 1px solid rgba(196,163,90,0.12);
+      border-bottom: 1px solid rgba(196,163,90,0.12); padding: 1.2rem 0; margin-top: 2rem;
     }
-
-    .hero-title .char {
-      display: inline-block;
-      transition: transform 0.6s var(--ease-out-expo), color 0.3s ease;
-      will-change: transform;
+    .marquee-track {
+      display: flex; gap: 3rem; white-space: nowrap;
+      animation: marquee 30s linear infinite;
     }
-
-    .hero-title .char:hover {
-      color: var(--accent);
+    .marquee-track span {
+      font-family: var(--font-display); font-size: 1.1rem; font-style: italic;
+      color: var(--muted); letter-spacing: 0.05em;
     }
+    .marquee-track .dot { color: var(--gold); font-style: normal; font-size: 0.6rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    .hero-subtitle {
-      margin-top: 2.5rem;
-      font-size: 1rem;
-      color: var(--muted);
-      font-weight: 300;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.8;
+    /* Manifesto */
+    .manifesto { padding: 10rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .manifesto-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+    .manifesto-text { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.35; letter-spacing: -0.01em; }
+    .manifesto-text em { font-style: italic; color: var(--gold); }
+    .manifesto-side { padding-top: 0.5rem; }
+    .manifesto-side p { font-size: 0.85rem; line-height: 2; color: var(--muted); font-weight: 300; margin-bottom: 1.5rem; }
+    .stitch-divider { width: 60px; height: 1px; background: var(--gold); margin: 2rem 0; position: relative; }
+    .stitch-divider::after { content: ''; position: absolute; right: -4px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+    /* Bento Grid */
+    .bento-section { padding: 6rem 3rem; }
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 220px; gap: 1rem; max-width: 1200px; margin: 3rem auto 0;
     }
-
-    .hero-subtitle strong {
-      color: var(--text);
-      font-weight: 400;
+    .bento-item {
+      background: var(--ink-soft); border: 1px solid rgba(196,163,90,0.08);
+      padding: 1.8rem; position: relative; overflow: hidden;
+      transition: border-color 0.5s ease, transform 0.5s var(--ease-silk);
+      display: flex; flex-direction: column; justify-content: flex-end;
     }
+    .bento-item:hover { border-color: rgba(196,163,90,0.3); transform: translateY(-3px); }
+    .bento-item.wide { grid-column: span 2; }
+    .bento-item.tall { grid-row: span 2; }
+    .bento-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; transition: opacity 0.5s ease, transform 0.8s var(--ease-silk); }
+    .bento-item:hover img { opacity: 0.55; transform: scale(1.04); }
+    .bento-item .bento-content { position: relative; z-index: 2; }
+    .bento-item .num { font-family: var(--font-display); font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .bento-item h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .bento-item p { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
 
-    /* ---------- ম্যাগনেটিক বাটন ---------- */
-    .hero-cta {
-      margin-top: 3rem;
-      display: inline-flex;
-      gap: 1rem;
-      position: relative;
-      z-index: 5;
+    /* ============================================================
+       PAGE: COLLECTIONS
+       ============================================================ */
+    .page-header { padding: 6rem 3rem 3rem; max-width: 1200px; margin: 0 auto; }
+    .page-header h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .page-header h1 em { font-style: italic; color: var(--gold); }
+
+    .collections-list { max-width: 1200px; margin: 0 auto; padding: 0 3rem 6rem; }
+    .collection-row {
+      display: grid; grid-template-columns: 80px 1fr 1fr 200px;
+      gap: 2rem; align-items: center; padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(196,163,90,0.1);
+      transition: background 0.4s ease; cursor: none;
     }
+    .collection-row:hover { background: rgba(196,163,90,0.03); }
+    .collection-num { font-family: var(--font-display); font-size: 0.8rem; color: var(--gold); }
+    .collection-name { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 400; }
+    .collection-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+    .collection-meta { text-align: right; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+    .collection-meta .price { display: block; color: var(--gold); font-family: var(--font-display); font-size: 1rem; letter-spacing: 0; margin-top: 0.4rem; }
 
-    .btn-magnetic {
-      padding: 1rem 2.5rem;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: transparent;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      cursor: none;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.4s ease, color 0.4s ease;
-      border-radius: 100px;
+    /* ============================================================
+       PAGE: ATELIER (PROCESS)
+       ============================================================ */
+    .process { max-width: 1000px; margin: 0 auto; padding: 2rem 3rem 6rem; }
+    .process-step { display: grid; grid-template-columns: 120px 1fr; gap: 3rem; padding: 4rem 0; border-bottom: 1px solid rgba(196,163,90,0.08); position: relative; }
+    .process-step:last-child { border-bottom: none; }
+    .step-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; color: rgba(196,163,90,0.25); line-height: 1; }
+    .step-content h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .step-content p { font-size: 0.88rem; line-height: 1.9; color: var(--muted); max-width: 560px; font-weight: 300; }
+
+    .thread-line { position: absolute; left: 59px; top: 0; bottom: 0; width: 1px; background: repeating-linear-gradient(180deg, var(--gold) 0px, var(--gold) 4px, transparent 4px, transparent 10px); opacity: 0.3; }
+    .process-step:last-child .thread-line { display: none; }
+
+    /* ============================================================
+       PAGE: GALLERY
+       ============================================================ */
+    .gallery-masonry { columns: 3; column-gap: 1rem; max-width: 1200px; margin: 2rem auto 6rem; padding: 0 3rem; }
+    .gallery-item { break-inside: avoid; margin-bottom: 1rem; position: relative; overflow: hidden; cursor: none; }
+    .gallery-item img { width: 100%; display: block; transition: transform 0.8s var(--ease-silk), filter 0.5s ease; filter: saturate(0.85); }
+    .gallery-item:hover img { transform: scale(1.04); filter: saturate(1); }
+    .gallery-item .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(14,12,10,0.8));
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--cream-dim); opacity: 0; transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s var(--ease-silk);
     }
+    .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
 
-    .btn-magnetic::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--accent);
-      border-radius: inherit;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.5s var(--ease-out-expo);
-      z-index: -1;
+    /* ============================================================
+       PAGE: JOURNAL
+       ============================================================ */
+    .journal-list { max-width: 900px; margin: 0 auto; padding: 2rem 3rem 6rem; }
+    .journal-entry { padding: 3rem 0; border-bottom: 1px solid rgba(196,163,90,0.1); display: grid; grid-template-columns: 120px 1fr; gap: 2rem; cursor: none; transition: background 0.4s ease; }
+    .journal-entry:hover { background: rgba(196,163,90,0.02); }
+    .journal-date { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); padding-top: 0.3rem; }
+    .journal-title { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; margin-bottom: 0.6rem; transition: color 0.3s ease; }
+    .journal-entry:hover .journal-title { color: var(--gold); }
+    .journal-excerpt { font-size: 0.82rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+    /* ============================================================
+       PAGE: CONTACT
+       ============================================================ */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; max-width: 1100px; margin: 0 auto; padding: 2rem 3rem 6rem; align-items: start; }
+    .contact-info h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 1.5rem; }
+    .contact-info h1 em { font-style: italic; color: var(--gold); }
+    .contact-detail { margin-top: 2.5rem; }
+    .contact-detail .label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .contact-detail .value { font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); margin-bottom: 1.5rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: transparent; border: none; border-bottom: 1px solid rgba(196,163,90,0.2);
+      padding: 0.8rem 0; color: var(--cream); font-family: var(--font-body);
+      font-size: 0.9rem; outline: none; transition: border-color 0.4s ease; cursor: none;
     }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-bottom-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select option { background: var(--ink-soft); }
 
-    .btn-magnetic:hover::before {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
+    /* ---------- FOOTER ---------- */
+    .footer { border-top: 1px solid rgba(196,163,90,0.1); padding: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; margin-top: 4rem; }
+    .footer-brand { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.15em; color: var(--muted); }
+    .footer-brand span { color: var(--gold); font-style: italic; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s ease; cursor: none; }
+    .footer-links a:hover { color: var(--gold); }
 
-    .btn-magnetic:hover {
-      border-color: var(--accent);
-      color: #fff;
-    }
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-silk), transform 0.8s var(--ease-silk); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .btn-magnetic .btn-text {
-      display: inline-block;
-      transition: transform 0.4s var(--ease-out-expo);
-    }
-
-    .btn-magnetic:hover .btn-text {
-      transform: translateX(4px);
-    }
-
-    /* ---------- ফ্লোটিং ইমেজ কার্ড (কার্সর ফলোয়ার) ---------- */
-    .floating-card {
-      position: fixed;
-      width: 220px;
-      height: 280px;
-      pointer-events: none;
-      z-index: 50;
-      opacity: 0;
-      transform: scale(0.8) rotate(-5deg);
-      transition: opacity 0.4s ease, transform 0.4s var(--ease-out-expo);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-    }
-
-    .floating-card.visible {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-    }
-
-    .floating-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .floating-card .card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));
-      display: flex;
-      align-items: flex-end;
-      padding: 1rem;
-    }
-
-    .floating-card .card-overlay span {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: #fff;
-    }
-
-    /* ---------- স্পটলাইট রিভিল সেকশন ---------- */
-    .spotlight-section {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 6rem 2rem;
-    }
-
-    .spotlight-wrapper {
-      position: relative;
-      max-width: 900px;
-      width: 100%;
-    }
-
-    .spotlight-base {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 6vw, 5rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .spotlight-reveal {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 6vw, 5rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      text-align: center;
-      clip-path: circle(0% at 50% 50%);
-      transition: clip-path 0.1s ease-out;
-      pointer-events: none;
-    }
-
-    /* ---------- ফিচার গ্রিড ---------- */
-    .features {
-      padding: 8rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .features-header {
-      margin-bottom: 4rem;
-    }
-
-    .features-header h2 {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-
-    .features-header h2 span {
-      color: var(--accent);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 2.5rem 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.4s ease, transform 0.4s var(--ease-out-expo);
-    }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .feature-card:hover::before {
-      opacity: 1;
-    }
-
-    .feature-card:hover {
-      border-color: rgba(255,59,47,0.2);
-      transform: translateY(-4px);
-    }
-
-    .feature-number {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 0.7rem;
-      color: var(--accent);
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      margin-bottom: 1.5rem;
-    }
-
-    .feature-card h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.01em;
-    }
-
-    .feature-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    /* ---------- ফুটার ---------- */
-    footer {
-      padding: 4rem 3rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 2rem;
-    }
-
-    footer .footer-left {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    footer .footer-right {
-      display: flex;
-      gap: 2rem;
-    }
-
-    footer .footer-right a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      transition: color 0.3s ease;
-    }
-
-    footer .footer-right a:hover {
-      color: var(--accent);
-    }
-
-    /* ---------- স্ক্রল ইন্ডিকেটর ---------- */
-    .scroll-hint {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--muted);
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      z-index: 5;
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(180deg, var(--muted), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
-    }
-
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
-      50% { opacity: 1; transform: scaleY(1); }
-    }
-
-    /* ---------- রেসপন্সিভ ---------- */
-    @media (max-width: 768px) {
-      body { cursor: auto; }
-      .cursor-dot, .cursor-ring { display: none; }
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { gap: 1.5rem; }
-      .nav-links a { font-size: 0.65rem; }
-      .hero-title { font-size: clamp(2.5rem, 14vw, 5rem); }
-      .floating-card { display: none; }
-      footer { flex-direction: column; text-align: center; }
-      .btn-magnetic { cursor: pointer; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      .floating-card { display: none; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- কাস্টম কার্সর -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="noise"></div>
-  <div class="grid-overlay"></div>
-
-  <!-- নেভিগেশন -->
-  <nav>
-    <div class="logo">অনুভূতি®</div>
-    <ul class="nav-links">
-      <li><a href="#work">কাজ</a></li>
-      <li><a href="#about">সম্পর্কে</a></li>
-      <li><a href="#contact">যোগাযোগ</a></li>
-    </ul>
-  </nav>
-
-  <!-- হিরো সেকশন -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="eyebrow">ইন্টার্যাক্টিভ ডিজাইন স্টুডিও</div>
-      <h1 class="hero-title">
-        <span class="line"><span class="char">অ</span><span class="char">নু</span><span class="char">ভূ</span><span class="char">তি</span></span>
-        <span class="line"><span class="char">ছোঁ</span><span class="char">য়</span><span class="char">া</span></span>
-      </h1>
-      <p class="hero-subtitle">
-        আমরা এমন ওয়েবসাইট তৈরি করি যা <strong>আপনার নড়াচড়ায় সাড়া দেয়</strong>। 
-        স্থির নয়—জীবন্ত। প্রতিটি স্ক্রল, প্রতিটি হোভার, প্রতিটি মুহূর্ত।
-      </p>
-      <div class="hero-cta">
-        <button class="btn-magnetic" data-magnetic>
-          <span class="btn-text">কাজ দেখুন →</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="scroll-hint">
-      <span>স্ক্রল</span>
-      <div class="scroll-line"></div>
-    </div>
-
-    <!-- ফ্লোটিং কার্ড -->
-    <div class="floating-card" id="floatingCard">
-      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&q=80" alt="interactive design">
-      <div class="card-overlay"><span>লাইভ প্রজেক্ট</span></div>
-    </div>
-  </section>
-
-  <!-- স্পটলাইট রিভিল সেকশন -->
-  <section class="spotlight-section" id="work">
-    <div class="spotlight-wrapper">
-      <div class="spotlight-base">
-        আমরা বিশ্বাস করি ডিজাইন শুধু দেখার জন্য নয়—<br>অনুভব করার জন্য।
-      </div>
-      <div class="spotlight-reveal" id="spotlightReveal">
-        আমরা বিশ্বাস করি ডিজাইন শুধু দেখার জন্য নয়—<br>অনুভব করার জন্য।
-      </div>
-    </div>
-  </section>
-
-  <!-- ফিচার গ্রিড -->
-  <section class="features" id="about">
-    <div class="features-header">
-      <h2>যা আমরা <span>তৈরি করি</span></h2>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-number">০১</div>
-        <h3>কার্সর-ড্রিভেন এক্সপেরিয়েন্স</h3>
-        <p>মাউসের প্রতিটি নড়াচড়ায় ওয়েবসাইটের গল্প বদলে যায়। ব্যবহারকারীই এখানে পরিচালক।</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-number">০২</div>
-        <h3>ক্লিপ-পাথ রিভিল</h3>
-        <p>গোপন স্তর উন্মোচিত হয় ঠিক যেখানে আপনি স্পর্শ করেন। একটি সহজ কিন্তু শক্তিশালী ইন্টারঅ্যাকশন।</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-number">০৩</div>
-        <h3>ম্যাগনেটিক টাইপোগ্রাফি</h3>
-        <p>অক্ষরগুলো কার্সরের কাছে আসতে চায়, আবার দূরে সরে যায়। টাইপোগ্রাফিক মাধুর্য।</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-number">০৪</div>
-        <h3>ফ্লুইড মোশন</h3>
-        <p>প্রতিটি অ্যানিমেশন ইনর্শিয়া দিয়ে তৈরি—কোনো কিছুরই তাড়াহুড়ো নেই। সবকিছু প্রবাহিত হয়।</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ফুটার -->
-  <footer id="contact">
-    <div class="footer-left">© ২০২৬ অনুভূতি স্টুডিও। সর্বস্বত্ব সংরক্ষিত।</div>
-    <div class="footer-right">
-      <a href="#">ইনস্টাগ্রাম</a>
-      <a href="#">ড্রিবল</a>
-      <a href="#">গিটহাব</a>
-    </div>
-  </footer>
-
-  <script>
-    (function() {
-      'use strict';
-
-      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // ---------- কাস্টম কার্সর ----------
-      const dot = document.getElementById('cursorDot');
-      const ring = document.getElementById('cursorRing');
-      let mouseX = 0, mouseY = 0;
-      let ringX = 0, ringY = 0;
-      let dotX = 0, dotY = 0;
-
-      document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      });
-
-      function animateCursor() {
-        // ডট খুব দ্রুত ফলো করে
-        dotX += (mouseX - dotX) * 0.8;
-        dotY += (mouseY - dotY) * 0.8;
-        dot.style.transform = `translate(${dotX - 3}px, ${dotY - 3}px)`;
-
-        // রিং ধীরে ফলো করে (lerp)
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-        ring.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
-
-        requestAnimationFrame(animateCursor);
-      }
-
-      if (!isCoarse && !prefersReduced) {
-        animateCursor();
-      } else {
-        dot.style.display = 'none';
-        ring.style.display = 'none';
-      }
-
-      // ---------- হোভার ইফেক্ট ----------
-      const hoverTargets = document.querySelectorAll('a, button, .feature-card, .btn-magnetic');
-      hoverTargets.forEach(el => {
-        el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-        el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-      });
-
-      // ---------- ফ্লোটিং কার্ড ----------
-      const card = document.getElementById('floatingCard');
-      const hero = document.querySelector('.hero');
-      let cardX = 0, cardY = 0;
-
-      if (!isCoarse && !prefersReduced) {
-        hero.addEventListener('mouseenter', () => card.classList.add('visible'));
-        hero.addEventListener('mouseleave', () => card.classList.remove('visible'));
-
-        document.addEventListener('mousemove', (e) => {
-          // কার্ড কার্সরের চেয়ে কিছুটা পিছিয়ে চলে (inertia)
-          cardX += (e.clientX + 30 - cardX) * 0.08;
-          cardY += (e.clientY - 140 - cardY) * 0.08;
-          card.style.left = cardX + 'px';
-          card.style.top = cardY + 'px';
-        });
-      }
-
-      // ---------- ম্যাগনেটিক বাটন ----------
-      if (!isCoarse && !prefersReduced) {
-        document.querySelectorAll('[data-magnetic]').forEach(btn => {
-          btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-          });
-          btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0, 0)';
-          });
-        });
-      }
-
-      // ---------- ম্যাগনেটিক টাইপোগ্রাফি ----------
-      if (!isCoarse && !prefersReduced) {
-        const chars = document.querySelectorAll('.hero-title .char');
-        const title = document.querySelector('.hero-title');
-
-        title.addEventListener('mousemove', (e) => {
-          chars.forEach(char => {
-            const rect = char.getBoundingClientRect();
-            const charCenterX = rect.left + rect.width / 2;
-            const charCenterY = rect.top + rect.height / 2;
-            const distX = e.clientX - charCenterX;
-            const distY = e.clientY - charCenterY;
-            const dist = Math.sqrt(distX * distX + distY * distY);
-            const maxDist = 200;
-
-            if (dist < maxDist) {
-              const force = (maxDist - dist) / maxDist;
-              const moveX = (distX / dist) * force * 15;
-              const moveY = (distY / dist) * force * 15;
-              char.style.transform = `translate
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding: 6rem 2rem 3rem; min-height: auto; }
+      .hero-right { height: 50vh; }
+      .manifesto-grid { grid-templ
