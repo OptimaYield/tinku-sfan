@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Custom Design — Stitch & Soul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="custom-main">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <h1>Your Art, In Thread</h1>
+      <p style="color:var(--olive);max-width:600px;margin:1rem auto 0">Draw your design below, or upload a picture. We'll hand-embroider it onto fabric and ship it to you.</p>
+    </div>
+
+    <div class="custom-grid">
+      <!-- Canvas -->
+      <div class="canvas-wrap">
+        <div class="canvas-container"><canvas id="drawCanvas"></canvas></div>
+        <div class="canvas-tools">
+          <button class="tool-btn" id="undoBtn">↶ Undo</button>
+          <button class="tool-btn" id="redoBtn">↷ Redo</button>
+          <button class="tool-btn" id="clearBtn">Clear</button>
+          <button class="tool-btn" id="saveBtn">⬇ Save PNG</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="custom-sidebar">
+        <div class="custom-panel">
+          <h3>Thread Colour</h3>
+          <div class="color-swatches">
+            <div class="swatch active" data-color="#c17a5e" style="background:#c17a5e"></div>
+            <div class="swatch" data-color="#b85c38" style="background:#b85c38"></div>
+            <div class="swatch" data-color="#d4a418" style="background:#d4a418"></div>
+            <div class="swatch" data-color="#6b705c" style="background:#6b705c"></div>
+            <div class="swatch" data-color="#7a5b9c" style="background:#7a5b9c"></div>
+            <div class="swatch" data-color="#2c3442" style="background:#2c3442"></div>
+            <div class="swatch" data-color="#c94f4f" style="background:#c94f4f"></div>
+            <div class="swatch" data-color="#e8ddc8" style="background:#e8ddc8"></div>
+          </div>
+        </div>
+
+        <div class="custom-panel">
+          <h3>Fabric Background</h3>
+          <div class="fabric-swatches">
+            <div class="fabric-swatch active" data-fabric="#f5efe6" style="background:#f5efe6"></div>
+            <div class="fabric-swatch" data-fabric="#e8ddc8" style="background:#e8ddc8"></div>
+            <div class="fabric-swatch" data-fabric="#ddd0b8" style="background:#ddd0b8"></div>
+            <div class="fabric-swatch" data-fabric="#2c3442" style="background:#2c3442"></div>
+          </div>
+        </div>
+
+        <div class="custom-panel">
+          <h3>Brush Size</h3>
+          <div class="slider-label"><span>Thin</span><span>Thick</span></div>
+          <input type="range" id="sizeSlider" min="1" max="20" value="3">
+          <p style="font-size:.8rem;color:var(--olive);margin-top:.4rem">Size: <span id="sizeVal">3</span>px</p>
+        </div>
+
+        <div class="custom-panel">
+          <h3>Upload Reference Image</h3>
+          <label class="upload-area" for="imageUpload">
+            <p>📁 Click to upload<br><small>PNG, JPG</small></p>
+            <input type="file" id="imageUpload" accept="image/*">
+          </label>
+        </div>
+
+        <div class="custom-panel">
+          <h3>Order Your Design</h3>
+          <p style="font-size:.85rem;color:var(--olive);margin-bottom:.5rem">Custom hand-embroidered piece</p>
+          <div class="custom-price">$85.00</div>
+          <button class="btn btn-primary btn-full" id="orderCustomBtn">Order This Design</button>
+          <p style="font-size:.72rem;color:var(--olive);margin-top:.75rem;text-align:center">Ships in 2–3 weeks. Includes hoop frame.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header"><h3>Your Cart</h3><button id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary btn-full" id="checkoutOpenBtn">Checkout</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-inner">
+      <button class="modal-close" id="checkoutClose">✕</button>
+      <h2>Complete Your Order</h2>
+      <p style="color:var(--olive);margin-bottom:1.5rem">Total: <strong id="checkoutTotal" style="color:var(--brown)">$0.00</strong></p>
+      <div class="form-group"><label>Your Name *</label><input id="ckName" required></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input id="ckPhone" required></div>
+      <div class="form-group"><label>Shipping Address *</label><textarea id="ckAddr" rows="2" required></textarea></div>
+      <div class="form-group"><label>Notes (optional)</label><textarea id="ckNotes" rows="2"></textarea></div>
+      <div class="checkout-btns">
+        <button class="btn-whatsapp" id="orderWhatsapp">Order via WhatsApp</button>
+        <button class="btn-email" id="orderEmail">Order via Email</button>
+      </div>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
