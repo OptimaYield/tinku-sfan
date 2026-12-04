@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>মহাশ্মশান</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="kali.css">
+</head><body>
+<canvas id="fx"></canvas><div class="grain"></div><div id="flash"></div>
+<header class="top"><b>মহাশ্মশান</b><span id="clock"></span></header>
+<main>
+<section class="hero">
+<div id="kali"></div>
+<h1 class="glitch" data-t="শ্মশানকালী">শ্মশানকালী</h1>
+<p class="sub" id="type"></p>
+<a class="btn" href="#book">শেষ যাত্রা বুক করুন</a>
+</section>
+
+<section class="rv"><h2>চুল্লির লাইভ অবস্থা</h2>
+<div class="f"><span>চুল্লি ১</span><i><u></u></i><b class="t">0</b></div>
+<div class="f"><span>চুল্লি ২</span><i><u></u></i><b class="t">0</b></div>
+<div class="f"><span>চুল্লি ৩</span><i><u></u></i><b class="t">0</b></div>
+<div class="stats">
+<div><b data-n="12">0</b><small>আজকের সৎকার</small></div>
+<div><b id="wait">0</b><small>মিনিট অপেক্ষা</small></div>
+</div></section>
+
+<section class="rv"><h2>সেবাসমূহ</h2><ul class="grid">
+<li><h3>বৈদ্যুতিক চুল্লি</h3><p>পরিবেশবান্ধব ও নিয়ন্ত্রিত সৎকার।</p></li>
+<li><h3>লাইভ স্ট্রিম</h3><p>দূরের স্বজনরা সরাসরি শেষ বিদায় দেখবেন।</p></li>
+<li><h3>ডিজিটাল স্মৃতিফলক</h3><p>QR স্ক্যান করলেই স্মৃতিপাতা।</p></li>
+<li><h3>অস্থি বিসর্জন</h3><p>নদীঘাটে বিসর্জনের ব্যবস্থা।</p></li>
+</ul></section>
+
+<section class="rv" id="book"><h2>সৎকারের সময় বুক করুন</h2>
+<form id="form">
+<input required placeholder="মৃত ব্যক্তির নাম">
+<input required type="tel" placeholder="মোবাইল নম্বর">
+<select><option>বৈদ্যুতিক চুল্লি</option><option>কাঠের চিতা</option></select>
+<input type="datetime-local">
+<button class="btn">অনুরোধ পাঠান</button>
+<p id="msg"></p></form></section>
+
+<section class="rv"><h2>স্মৃতির দেয়াল</h2><div class="wall" id="wall"></div></section>
+</main>
+<footer>মহাশ্মশান ডেমো — শুধু ধারণার জন্য</footer>
+<script src="kali.js"></script>
+<script src="fx.js"></script>
+</body></html>
