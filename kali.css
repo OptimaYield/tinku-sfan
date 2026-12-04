@@ -1,0 +1,30 @@
+#kali{width:min(92vw,420px);margin:auto;transform:perspective(900px) rotateY(calc(var(--dx,0)*14deg)) rotateX(calc(var(--dy,0)*-9deg));transition:transform .2s;filter:drop-shadow(0 0 28px #fff3)}
+#kali svg{width:100%;height:auto;display:block}
+#kali *{transform-box:fill-box}
+.aura{transform-origin:center;animation:pulse 3s ease-in-out infinite}
+.ring{transform-box:view-box;transform-origin:200px 230px}
+.r1{animation:spin 40s linear infinite}
+.r2{animation:spin 25s linear infinite reverse}
+.breath{transform-box:view-box;transform-origin:200px 480px;animation:br 3.2s ease-in-out infinite}
+.dance{transform-box:view-box;transform-origin:200px 340px;animation:stomp 1.6s ease-in-out infinite}
+.arm{transform-box:view-box;animation:sway 1.6s ease-in-out infinite alternate}
+.a1{transform-origin:158px 220px}
+.a2{transform-origin:158px 258px;animation-delay:-.4s}
+.a3{transform-origin:242px 220px;animation-direction:alternate-reverse}
+.a4{transform-origin:242px 258px;animation-delay:-.8s;animation-direction:alternate-reverse}
+.hair{transform-box:view-box;transform-origin:200px 90px;animation:hair 2.4s ease-in-out infinite alternate}
+.tongue{transform-origin:top;animation:tg .8s ease-in-out infinite alternate}
+.eyes{animation:ey 2.2s ease-in-out infinite}
+.garland{animation:fk .9s infinite alternate}
+.fire path{transform-origin:bottom;animation:fire .7s ease-in-out infinite alternate}
+.fire path:nth-child(2n){animation-duration:.5s}
+.fire path:nth-child(3n){animation-duration:.9s;animation-delay:-.3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.6}}
+@keyframes br{50%{transform:scale(1.015)}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes stomp{50%{transform:translateY(-8px) skewX(2deg)}}
+@keyframes hair{from{transform:skewX(-3deg)}to{transform:skewX(3deg) scaleY(1.03)}}
+@keyframes tg{from{transform:scaleY(.8)}to{transform:scaleY(1.25)}}
+@keyframes ey{0%,100%{opacity:1}45%{opacity:.3}50%{opacity:1}}
+@keyframes fire{from{transform:scale(.85,.8);opacity:.35}to{transform:scale(1.1,1.25);opacity:.7}}
